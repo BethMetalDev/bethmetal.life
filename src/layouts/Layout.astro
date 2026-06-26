@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content="The Jewelz Beth Metal designs custom, handmade jewelry and bespoke accessories tailored to your occasion and your individual style. One-of-a-kind pieces crafted with timeless artistry." />
+		<meta name="keywords" content="custom handmade jewelry, bespoke accessories, custom jewelry designer, handmade jewelry, bespoke jewelry, wedding jewelry, bridal jewelry, custom rings, artisan jewelry" />
+		<meta name="author" content="The Jewelz Beth Metal" />
+		<meta property="og:title" content="The Jewelz Beth Metal — Custom Handmade Jewelry" />
+		<meta property="og:description" content="The Jewelz Beth Metal designs custom, handmade jewelry and bespoke accessories tailored to your occasion and your individual style." />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="The Jewelz Beth Metal" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content="The Jewelz Beth Metal — Custom Handmade Jewelry" />
+		<meta name="twitter:description" content="The Jewelz Beth Metal designs custom, handmade jewelry and bespoke accessories tailored to your occasion and your individual style." />
+		<title>The Jewelz Beth Metal — Custom Handmade Jewelry & Bespoke Accessories</title>
+		<style is:global>
+			@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap');
+
+			:root {
+				--bg-black: #0B0B0B;
+				--bg-burgundy: #5C1020;
+				--bg-wine: #7A1E33;
+				--bg-primary: #0B0B0B;
+				--bg-secondary: #5C1020;
+				--bg-card: #0B0B0B;
+				--bg-hover: #7A1E33;
+				--accent-gold: #C6A15B;
+				--accent-gold-light: #D8B56A;
+				--accent-champagne: #F4E7CE;
+				--text-primary: #F4E7CE;
+				--text-secondary: #A8937A;
+				--text-muted: #6B5B4E;
+				--border: rgba(198, 161, 91, 0.15);
+				--border-hover: rgba(198, 161, 91, 0.4);
+				--font-serif: 'Playfair Display', Georgia, serif;
+				--font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+				--site-max: 1920px;
+			}
+
+			* {
+				box-sizing: border-box;
+				margin: 0;
+				padding: 0;
+			}
+
+			html {
+				scroll-behavior: smooth;
+				scroll-padding-top: 80px;
+			}
+
+			body {
+				font-family: var(--font-sans);
+				background-color: var(--bg-primary);
+				color: var(--text-primary);
+				line-height: 1.6;
+				-webkit-font-smoothing: antialiased;
+				-moz-osx-font-smoothing: grayscale;
+				overflow-x: hidden;
+			}
+
+			h1, h2, h3, h4, h5, h6 {
+				font-family: var(--font-serif);
+				font-weight: 500;
+				line-height: 1.2;
+				letter-spacing: -0.02em;
+			}
+
+			a {
+				color: var(--accent-champagne);
+				text-decoration: none;
+				transition: color 0.3s ease;
+			}
+
+			a:hover {
+				color: var(--accent-gold-light);
+			}
+
+			img {
+				max-width: 100%;
+				height: auto;
+				display: block;
+			}
+
+			button {
+				cursor: pointer;
+				border: none;
+				font-family: var(--font-sans);
+			}
+
+			/* Utility classes */
+			.container {
+				max-width: 1200px;
+				margin: 0 auto;
+				padding: 0 24px;
+			}
+
+			@media (min-width: 768px) {
+				.container {
+					padding: 0 40px;
+				}
+			}
+
+			@media (min-width: 1024px) {
+				.container {
+					padding: 0 48px;
+				}
+			}
+
+			/* Scroll animations */
+			.animate-on-scroll {
+				opacity: 0;
+				transform: translateY(40px);
+				transition: opacity 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+			}
+
+			.animate-on-scroll.visible {
+				opacity: 1;
+				transform: translateY(0);
+			}
+
+			/* Staggered children */
+			.stagger-children > * {
+				opacity: 0;
+				transform: translateY(30px);
+				transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+			}
+
+			.stagger-children.visible > *:nth-child(1) { transition-delay: 0s; }
+			.stagger-children.visible > *:nth-child(2) { transition-delay: 0.12s; }
+			.stagger-children.visible > *:nth-child(3) { transition-delay: 0.24s; }
+			.stagger-children.visible > *:nth-child(4) { transition-delay: 0.36s; }
+			.stagger-children.visible > *:nth-child(5) { transition-delay: 0.48s; }
+			.stagger-children.visible > *:nth-child(6) { transition-delay: 0.60s; }
+
+			.stagger-children.visible > * {
+				opacity: 1;
+				transform: translateY(0);
+			}
+
+			/* Fade scale animation */
+			.animate-fade-scale {
+				opacity: 0;
+				transform: scale(0.95);
+				transition: opacity 0.8s ease, transform 0.8s ease;
+			}
+
+			.animate-fade-scale.visible {
+				opacity: 1;
+				transform: scale(1);
+			}
+
+			/* Slide from left */
+			.animate-slide-left {
+				opacity: 0;
+				transform: translateX(-60px);
+				transition: opacity 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+			}
+
+			.animate-slide-left.visible {
+				opacity: 1;
+				transform: translateX(0);
+			}
+
+			/* Slide from right */
+			.animate-slide-right {
+				opacity: 0;
+				transform: translateX(60px);
+				transition: opacity 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+			}
+
+			.animate-slide-right.visible {
+				opacity: 1;
+				transform: translateX(0);
+			}
+
+			/* Selection color */
+			::selection {
+				background-color: rgba(198, 161, 91, 0.3);
+				color: var(--text-primary);
+			}
+		</style>
+	</head>
+	<body>
+		<slot />
+		<script is:inline>
+			// IntersectionObserver for scroll animations
+			function initScrollAnimations() {
+				const observer = new IntersectionObserver(
+					(entries) => {
+						entries.forEach((entry) => {
+							if (entry.isIntersecting) {
+								entry.target.classList.add('visible');
+								observer.unobserve(entry.target);
+							}
+						});
+					},
+					{ threshold: 0.08, rootMargin: '0px 0px -60px 0px' }
+				);
+				document.querySelectorAll('.animate-on-scroll, .animate-fade-scale, .animate-slide-left, .animate-slide-right, .stagger-children').forEach((el) => observer.observe(el));
+			}
+			initScrollAnimations();
+		</script>
+	</body>
+</html>
+
+<style is:global>
+	html,
+	body {
+		margin: 0;
+		width: 100%;
+		min-height: 100%;
+	}
+</style>

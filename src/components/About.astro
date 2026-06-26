@@ -1,0 +1,198 @@
+---
+import { Image } from 'astro:assets';
+import teardropNecklace from '../assets/images/teardrop-necklace-1.png';
+---
+
+<section id="about" class="about">
+  <div class="about-bg-accent"></div>
+  <div class="container">
+    <div class="about-layout">
+      <div class="about-visual animate-slide-left">
+        <div class="about-image-wrapper">
+          <Image src={teardropNecklace} alt="Hammered gold teardrop pendant with emerald on collarbone" class="about-image" loading="lazy" widths={[500, 1000]} sizes="(min-width: 768px) 50vw, 100vw" />
+          <div class="image-frame"></div>
+        </div>
+      </div>
+      <div class="about-text animate-slide-right">
+        <p class="about-eyebrow">The Designer</p>
+        <h2 class="about-title">Crafted by Hand,<br />Worn by Intention</h2>
+        <div class="about-divider">
+          <span class="divider-line"></span>
+          <span class="divider-gem">&#9670;</span>
+          <span class="divider-line"></span>
+        </div>
+        <div class="about-body">
+          <p>
+            I am Beth, an independent jewelry designer who handcrafts bespoke accessories for those who understand that the right piece transforms not merely how you look, but how you feel — and how the room sees you.
+          </p>
+          <p>
+            Each creation begins with you: your occasion, your desires, your story. I work in precious metals and gemstones, shaping them by hand into something that exists only for you. No molds. No mass production. Just careful, deliberate craft guided by intuition and years of quiet mastery.
+          </p>
+          <p>
+            Whether you are walking down an aisle, commanding a boardroom, or marking a moment of private tenderness, I design the piece that completes your presence. This is jewelry as adornment — and as desire.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    position: relative;
+    padding: 120px 0;
+    background-color: var(--bg-primary);
+    overflow: hidden;
+  }
+
+  .about-bg-accent {
+    position: absolute;
+    top: -20%;
+    left: -10%;
+    width: 50%;
+    height: 80%;
+    background: radial-gradient(ellipse, rgba(92, 16, 32, 0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .about-layout {
+    display: grid;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .about-visual {
+    order: 2;
+    position: relative;
+  }
+
+  .about-image-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 5 / 6;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .about-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+
+  .about-image-wrapper:hover .about-image {
+    transform: scale(1.02);
+  }
+
+  .image-frame {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    right: -16px;
+    bottom: -16px;
+    border: 1px solid var(--accent-gold);
+    opacity: 0.3;
+    z-index: 0;
+    transition: all 0.4s ease;
+    pointer-events: none;
+  }
+
+  .about-image-wrapper:hover .image-frame {
+    top: 12px;
+    left: 12px;
+    right: -12px;
+    bottom: -12px;
+    opacity: 0.5;
+  }
+
+  .about-text {
+    order: 1;
+  }
+
+  .about-eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--accent-gold);
+    margin-bottom: 20px;
+  }
+
+  .about-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 28px;
+    line-height: 1.15;
+  }
+
+  .about-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--border), var(--accent-gold), var(--border));
+    max-width: 120px;
+    opacity: 0.6;
+  }
+
+  .divider-gem {
+    color: var(--accent-gold);
+    font-size: 0.6rem;
+    opacity: 0.7;
+  }
+
+  .about-body {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .about-body p {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--text-secondary);
+  }
+
+  @media (min-width: 768px) {
+    .about {
+      padding: 160px 0;
+    }
+
+    .about-layout {
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+    }
+
+    .about-visual {
+      order: 1;
+    }
+
+    .about-text {
+      order: 2;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .about-layout {
+      gap: 100px;
+    }
+
+    .about-body p {
+      font-size: 1.0625rem;
+    }
+  }
+</style>

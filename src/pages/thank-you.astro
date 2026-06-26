@@ -1,0 +1,78 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout>
+  <Header />
+  <main class="thank-you">
+    <div class="container">
+      <div class="thank-you-content">
+        <h1 class="thank-you-title">Your Desire Has Been Heard</h1>
+        <p class="thank-you-body">
+          Your consultation request has been received. I will review your message and respond within 48 hours.
+        </p>
+        <p class="thank-you-body">
+          In the meantime, imagine what we might create together — something that will rest against your skin and make you feel undeniably yourself.
+        </p>
+        <a href="/" class="thank-you-link">Return Home</a>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .thank-you {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 24px;
+    background-color: var(--bg-primary);
+  }
+
+  .thank-you-content {
+    text-align: center;
+    max-width: 560px;
+  }
+
+  .thank-you-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 32px;
+  }
+
+  .thank-you-body {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+  }
+
+  .thank-you-link {
+    display: inline-block;
+    margin-top: 24px;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--bg-primary);
+    background-color: var(--accent-gold);
+    padding: 16px 36px;
+    border-radius: 2px;
+    border: 1px solid var(--accent-gold);
+    transition: all 0.4s ease;
+  }
+
+  .thank-you-link:hover {
+    background-color: transparent;
+    color: var(--accent-gold);
+  }
+</style>
