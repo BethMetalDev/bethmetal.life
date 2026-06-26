@@ -1,245 +1,148 @@
 ---
-import { Image } from 'astro:assets';
-import brideNecklace from '../assets/images/bride-necklace-2.png';
-import thickRingsBracelets from '../assets/images/thick-rings-bracelets.png';
-import angledNecklace from '../assets/images/angled-necklace-1.png';
+const situations = [
+  {
+    title: 'A decision keeps looping',
+    copy: 'You have thought it through from every angle, but still do not feel settled.',
+  },
+  {
+    title: 'Your life looks fine, but feels tight',
+    copy: 'You are functioning, but the way you are living is asking for a more honest conversation.',
+  },
+  {
+    title: 'A transition changed the rules',
+    copy: 'Work, relationships, family, identity, or location shifted, and you are finding your bearings again.',
+  },
+  {
+    title: 'Boundaries feel complicated',
+    copy: 'You want more honest yeses and nos without losing your warmth.',
+  },
+  {
+    title: 'You are ready to practice self-trust',
+    copy: 'You want to stop outsourcing every decision and build a steadier relationship with your own voice.',
+  },
+];
 ---
 
-<section id="occasions" class="occasions">
-  <div class="occasions-bg-glow"></div>
-  <div class="container">
-    <div class="occasions-header animate-on-scroll">
-      <p class="occasions-eyebrow">Designed for Your Moment</p>
-      <h2 class="occasions-title">Occasions Worth Adorning</h2>
-    </div>
-    <div class="occasions-list">
-      <article class="occasion-row animate-on-scroll">
-        <div class="occasion-visual">
-          <div class="occasion-image-wrapper">
-            <Image src={brideNecklace} alt="Diamond halo pendant on a bride wearing a veil and off-shoulder gown" loading="lazy" widths={[500, 1000]} sizes="(min-width: 768px) 50vw, 100vw" />
-            <div class="image-overlay"></div>
+<section id="for-you" class="for-you section-band">
+  <div class="container for-you-layout">
+    <aside class="for-you-sidebar animate-slide-left">
+      <p class="section-eyebrow">For You</p>
+      <h2 class="section-title for-you-title">You do not need to have it all figured out to begin.</h2>
+      <p class="section-intro for-you-intro">
+        Most people come to coaching with a knot: a decision, a pattern, a transition, or a quiet sense that something needs to shift. We can start there.
+      </p>
+      <div class="for-you-accent illustration-panel" aria-hidden="true">
+        <img src="/illustrations/clarity.svg" alt="" width="200" height="150" />
+      </div>
+    </aside>
+    <ol class="situation-list stagger-children">
+      {situations.map((item, i) => (
+        <li class="situation-card">
+          <span class="situation-marker" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <div class="situation-content">
+            <h3 class="situation-title">{item.title}</h3>
+            <p class="situation-copy">{item.copy}</p>
           </div>
-          <div class="occasion-number">01</div>
-        </div>
-        <div class="occasion-text">
-          <h3 class="occasion-name">Bridal Radiance</h3>
-          <p class="occasion-description">
-            Statement pieces and delicate accents that make a bride luminous and unforgettable on her day. From heirloom-quality tiaras to whisper-thin chains that catch the light as you say "I do." Every piece is designed to make you feel like the most radiant version of yourself.
-          </p>
-        </div>
-      </article>
-      <article class="occasion-row occasion-row--reverse animate-on-scroll">
-        <div class="occasion-visual">
-          <div class="occasion-image-wrapper">
-            <Image src={thickRingsBracelets} alt="Diamond rings and textured gold cuff bracelet against black velvet" loading="lazy" widths={[500, 1000]} sizes="(min-width: 768px) 50vw, 100vw" />
-            <div class="image-overlay"></div>
-          </div>
-          <div class="occasion-number">02</div>
-        </div>
-        <div class="occasion-text">
-          <h3 class="occasion-name">Quiet Power</h3>
-          <p class="occasion-description">
-            Understated, commanding accessories that signal taste, confidence, and success. The cufflinks that close a deal. The watch that speaks before you do. These pieces whisper authority without ever raising their voice.
-          </p>
-        </div>
-      </article>
-      <article class="occasion-row animate-on-scroll">
-        <div class="occasion-visual">
-          <div class="occasion-image-wrapper">
-            <Image src={angledNecklace} alt="Emerald marquise pendant on a gold chain, worn close to the neck" loading="lazy" widths={[500, 1000]} sizes="(min-width: 768px) 50vw, 100vw" />
-            <div class="image-overlay"></div>
-          </div>
-          <div class="occasion-number">03</div>
-        </div>
-        <div class="occasion-text">
-          <h3 class="occasion-name">Tokens of Desire</h3>
-          <p class="occasion-description">
-            Intimate, meaningful pieces that mark the tender moments between two people. Anniversary bands, promise pendants, and love tokens that carry weight far beyond their metal. These are the pieces that hold your story.
-          </p>
-        </div>
-      </article>
-    </div>
+        </li>
+      ))}
+    </ol>
   </div>
 </section>
 
 <style>
-  .occasions {
-    position: relative;
-    padding: 120px 0;
-    background-color: var(--bg-burgundy);
-    overflow: hidden;
+  .for-you {
+    background-color: var(--paper);
   }
 
-  .occasions-bg-glow {
-    position: absolute;
-    top: 50%;
-    right: -20%;
-    width: 60%;
-    height: 80%;
-    background: radial-gradient(ellipse, rgba(198, 161, 91, 0.06) 0%, transparent 60%);
-    pointer-events: none;
-    transform: translateY(-50%);
+  .for-you-layout {
+    display: grid;
+    gap: 48px;
+    align-items: start;
   }
 
-  .occasions-header {
-    text-align: center;
-    margin-bottom: 80px;
+  .for-you-title {
+    margin-bottom: 18px;
   }
 
-  .occasions-eyebrow {
-    font-family: var(--font-sans);
-    font-size: 0.8125rem;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.2em;
-    color: var(--accent-gold);
-    margin-bottom: 20px;
+  .for-you-intro {
+    margin-bottom: 32px;
   }
 
-  .occasions-title {
-    font-family: var(--font-serif);
-    font-size: clamp(2.2rem, 4vw, 3.5rem);
-    font-weight: 500;
-    color: var(--text-primary);
-    line-height: 1.2;
+  .for-you-accent {
+    display: none;
+    margin-top: 8px;
+    padding: 20px;
+    max-width: 220px;
+    opacity: 0.9;
   }
 
-  .occasions-list {
+  .for-you-accent img {
+    max-width: 160px;
+  }
+
+  .situation-list {
+    list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 80px;
+    gap: 16px;
   }
 
-  .occasion-row {
-    display: grid;
-    gap: 40px;
-    align-items: center;
+  .situation-card {
+    display: flex;
+    gap: 20px;
+    padding: 24px 24px 24px 20px;
+    background-color: var(--cream);
+    border-left: 3px solid var(--coral-pop);
+    border-radius: 0 var(--radius-card) var(--radius-card) 0;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
   }
 
-  .occasion-row--reverse .occasion-visual {
-    order: 2;
+  .situation-card:hover {
+    background-color: rgba(122, 111, 240, 0.07);
+    border-left-color: var(--iris-pop);
   }
 
-  .occasion-row--reverse .occasion-text {
-    order: 1;
-  }
-
-  .occasion-visual {
-    position: relative;
-    min-width: 0;
-  }
-
-  .occasion-image-wrapper {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 11;
-    overflow: hidden;
-    border: 1px solid var(--border);
-  }
-
-  .occasion-image-wrapper img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    max-width: none;
-    object-fit: cover;
-    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  }
-
-  .occasion-row:hover .occasion-image-wrapper img {
-    transform: scale(1.05);
-  }
-
-  .image-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, transparent 60%, rgba(11, 11, 11, 0.4) 100%);
-    pointer-events: none;
-    z-index: 1;
-  }
-
-  .occasion-number {
-    position: absolute;
-    bottom: -24px;
-    left: 24px;
+  .situation-marker {
+    flex-shrink: 0;
     font-family: var(--font-serif);
-    font-size: 5rem;
+    font-size: 0.8125rem;
     font-weight: 600;
-    color: var(--accent-gold);
-    opacity: 0.12;
-    line-height: 1;
-    pointer-events: none;
-    z-index: 2;
+    color: var(--iris-pop);
+    padding-top: 3px;
+    min-width: 24px;
   }
 
-  .occasion-text {
-    position: relative;
-  }
-
-  .occasion-name {
+  .situation-title {
     font-family: var(--font-serif);
-    font-size: clamp(1.5rem, 3vw, 2rem);
-    font-weight: 500;
-    color: var(--text-primary);
-    margin-bottom: 20px;
-    position: relative;
-    display: inline-block;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 8px;
   }
 
-  .occasion-name::after {
-    content: '';
-    position: absolute;
-    bottom: -6px;
-    left: 0;
-    width: 40px;
-    height: 1px;
-    background: var(--accent-gold);
-    transition: width 0.4s ease;
-  }
-
-  .occasion-row:hover .occasion-name::after {
-    width: 80px;
-  }
-
-  .occasion-description {
-    font-family: var(--font-sans);
-    font-size: 1rem;
-    font-weight: 300;
-    line-height: 1.8;
-    color: var(--text-secondary);
-    max-width: 480px;
+  .situation-copy {
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--text);
   }
 
   @media (min-width: 768px) {
-    .occasions {
-      padding: 160px 0;
+    .for-you-layout {
+      grid-template-columns: minmax(260px, 340px) 1fr;
+      gap: 64px;
     }
 
-    .occasion-row {
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
+    .for-you-sidebar {
+      position: sticky;
+      top: 100px;
     }
 
-    .occasions-list {
-      gap: 120px;
+    .for-you-accent {
+      display: flex;
     }
 
-    .occasion-number {
-      font-size: 7rem;
-      bottom: -36px;
-      left: 40px;
-    }
-
-    .occasion-row--reverse .occasion-number {
-      left: auto;
-      right: 40px;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .occasion-row {
-      gap: 80px;
+    .situation-title {
+      font-size: 1.2rem;
     }
   }
 </style>

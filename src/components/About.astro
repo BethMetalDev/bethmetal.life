@@ -1,37 +1,50 @@
 ---
-import { Image } from 'astro:assets';
-import teardropNecklace from '../assets/images/teardrop-necklace-1.png';
+const values = [
+  { label: 'Room for complexity', icon: 'leaf' },
+  { label: 'No pressure to perform clarity', icon: 'pause' },
+  { label: 'Honest questions', icon: 'question' },
+  { label: 'Small steps you can actually live with', icon: 'step' },
+];
 ---
 
-<section id="about" class="about">
-  <div class="about-bg-accent"></div>
-  <div class="container">
-    <div class="about-layout">
-      <div class="about-visual animate-slide-left">
-        <div class="about-image-wrapper">
-          <Image src={teardropNecklace} alt="Hammered gold teardrop pendant with emerald on collarbone" class="about-image" loading="lazy" widths={[500, 1000]} sizes="(min-width: 768px) 50vw, 100vw" />
-          <div class="image-frame"></div>
-        </div>
+<section id="about" class="about section-band">
+  <div class="container about-layout">
+    <article class="about-letter animate-slide-left">
+      <p class="section-eyebrow">About Beth</p>
+      <h2 class="section-title about-title">Warm, honest coaching for people who are ready to listen inward and move outward.</h2>
+      <div class="about-body">
+        <p>
+          Beth offers coaching for people who are in conversation with change. Her work is reflective and practical: enough room to tell the truth, enough structure to turn that truth into choices.
+        </p>
+        <p>
+          Sessions are collaborative. You bring the real material of your life. Beth brings careful questions, grounded reflection, and support for the practices that help your next chapter become livable, not just imaginable.
+        </p>
       </div>
-      <div class="about-text animate-slide-right">
-        <p class="about-eyebrow">The Designer</p>
-        <h2 class="about-title">Crafted by Hand,<br />Worn by Intention</h2>
-        <div class="about-divider">
-          <span class="divider-line"></span>
-          <span class="divider-gem">&#9670;</span>
-          <span class="divider-line"></span>
-        </div>
-        <div class="about-body">
-          <p>
-            I am Beth, an independent jewelry designer who handcrafts bespoke accessories for those who understand that the right piece transforms not merely how you look, but how you feel — and how the room sees you.
-          </p>
-          <p>
-            Each creation begins with you: your occasion, your desires, your story. I work in precious metals and gemstones, shaping them by hand into something that exists only for you. No molds. No mass production. Just careful, deliberate craft guided by intuition and years of quiet mastery.
-          </p>
-          <p>
-            Whether you are walking down an aisle, commanding a boardroom, or marking a moment of private tenderness, I design the piece that completes your presence. This is jewelry as adornment — and as desire.
-          </p>
-        </div>
+      <ul class="values-list">
+        {values.map((value) => (
+          <li class="values-item">
+            <span class="values-icon" aria-hidden="true">
+              {value.icon === 'leaf' && (
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 14C8 14 3 10 3 6a5 5 0 0110 0c0 4-5 8-5 8z" stroke="currentColor" stroke-width="1.5"/></svg>
+              )}
+              {value.icon === 'pause' && (
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5 4v8M11 4v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              )}
+              {value.icon === 'question' && (
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 6a2 2 0 014 0c0 1.5-2 1.5-2 3M8 12.5v.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              )}
+              {value.icon === 'step' && (
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12h8M6 8h4M8 4v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              )}
+            </span>
+            {value.label}
+          </li>
+        ))}
+      </ul>
+    </article>
+    <div class="about-visual animate-slide-right">
+      <div class="illustration-panel about-panel">
+        <img src="/illustrations/support.svg" alt="Supportive coaching conversation" width="360" height="270" loading="lazy" />
       </div>
     </div>
   </div>
@@ -39,160 +52,87 @@ import teardropNecklace from '../assets/images/teardrop-necklace-1.png';
 
 <style>
   .about {
-    position: relative;
-    padding: 120px 0;
-    background-color: var(--bg-primary);
-    overflow: hidden;
-  }
-
-  .about-bg-accent {
-    position: absolute;
-    top: -20%;
-    left: -10%;
-    width: 50%;
-    height: 80%;
-    background: radial-gradient(ellipse, rgba(92, 16, 32, 0.15) 0%, transparent 70%);
-    pointer-events: none;
+    background-color: var(--sage);
   }
 
   .about-layout {
     display: grid;
-    gap: 64px;
+    gap: 40px;
     align-items: center;
   }
 
-  .about-visual {
-    order: 2;
-    position: relative;
-  }
-
-  .about-image-wrapper {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 5 / 6;
-    overflow: hidden;
+  .about-letter {
+    padding: 40px 32px;
+    background-color: var(--paper);
     border: 1px solid var(--border);
-  }
-
-  .about-image {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    max-width: none;
-    object-fit: cover;
-    transition: transform 0.6s ease;
-  }
-
-  .about-image-wrapper:hover .about-image {
-    transform: scale(1.02);
-  }
-
-  .image-frame {
-    position: absolute;
-    top: 16px;
-    left: 16px;
-    right: -16px;
-    bottom: -16px;
-    border: 1px solid var(--accent-gold);
-    opacity: 0.3;
-    z-index: 0;
-    transition: all 0.4s ease;
-    pointer-events: none;
-  }
-
-  .about-image-wrapper:hover .image-frame {
-    top: 12px;
-    left: 12px;
-    right: -12px;
-    bottom: -12px;
-    opacity: 0.5;
-  }
-
-  .about-text {
-    order: 1;
-  }
-
-  .about-eyebrow {
-    font-family: var(--font-sans);
-    font-size: 0.8125rem;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.2em;
-    color: var(--accent-gold);
-    margin-bottom: 20px;
+    border-radius: var(--radius-panel);
+    box-shadow: var(--shadow-soft);
   }
 
   .about-title {
-    font-family: var(--font-serif);
-    font-size: clamp(2.2rem, 4vw, 3.5rem);
-    font-weight: 500;
-    color: var(--text-primary);
-    margin-bottom: 28px;
-    line-height: 1.15;
-  }
-
-  .about-divider {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 32px;
-  }
-
-  .divider-line {
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(90deg, var(--border), var(--accent-gold), var(--border));
-    max-width: 120px;
-    opacity: 0.6;
-  }
-
-  .divider-gem {
-    color: var(--accent-gold);
-    font-size: 0.6rem;
-    opacity: 0.7;
+    margin-bottom: 24px;
   }
 
   .about-body {
     display: flex;
     flex-direction: column;
-    gap: 22px;
+    gap: 18px;
+    margin-bottom: 28px;
   }
 
   .about-body p {
-    font-family: var(--font-sans);
-    font-size: 1rem;
-    font-weight: 300;
-    line-height: 1.8;
-    color: var(--text-secondary);
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: var(--text);
+  }
+
+  .values-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+
+  .values-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .values-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: rgba(122, 111, 240, 0.14);
+    color: var(--iris-pop);
+  }
+
+  .about-panel {
+    min-height: 300px;
+    background-color: rgba(255, 252, 246, 0.6);
   }
 
   @media (min-width: 768px) {
-    .about {
-      padding: 160px 0;
-    }
-
     .about-layout {
-      grid-template-columns: 1fr 1fr;
-      gap: 80px;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 56px;
     }
 
-    .about-visual {
-      order: 1;
+    .about-letter {
+      padding: 48px 44px;
     }
 
-    .about-text {
-      order: 2;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .about-layout {
-      gap: 100px;
-    }
-
-    .about-body p {
-      font-size: 1.0625rem;
+    .about-panel {
+      min-height: 380px;
     }
   }
 </style>

@@ -3,17 +3,17 @@
 
 <header class="site-header" id="header">
   <div class="container header-inner">
-    <a href="#hero" class="logo" aria-label="The Jewelz Beth Metal — Home">
-      <span class="logo-text">The Jewelz Beth Metal</span>
+    <a href="#hero" class="logo" aria-label="Beth Metal Life Coaching - Home">
+      <span class="logo-name">Beth Metal</span>
+      <span class="logo-descriptor">Life Coaching</span>
     </a>
     <nav class="main-nav" aria-label="Main navigation">
       <ul class="nav-list">
-        <li><a href="#about" class="nav-link">About</a></li>
-        <li><a href="#occasions" class="nav-link">Occasions</a></li>
-        <li><a href="#approach" class="nav-link">Approach</a></li>
-        <li><a href="#gallery" class="nav-link">Gallery</a></li>
-        <li><a href="#process" class="nav-link">Process</a></li>
-        <li><a href="#contact" class="nav-link nav-link--cta">Contact</a></li>
+        <li><a href="#hero" class="nav-link">Start</a></li>
+        <li><a href="#for-you" class="nav-link">For You</a></li>
+        <li><a href="#about" class="nav-link">About Beth</a></li>
+        <li><a href="#practice" class="nav-link">Practice</a></li>
+        <li><a href="#contact" class="nav-link nav-link--cta">Start a Conversation</a></li>
       </ul>
     </nav>
     <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-nav">
@@ -24,12 +24,11 @@
   </div>
   <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
     <ul class="mobile-nav-list">
-      <li><a href="#about" class="mobile-nav-link">About</a></li>
-      <li><a href="#occasions" class="mobile-nav-link">Occasions</a></li>
-      <li><a href="#approach" class="mobile-nav-link">Approach</a></li>
-      <li><a href="#gallery" class="mobile-nav-link">Gallery</a></li>
-      <li><a href="#process" class="mobile-nav-link">Process</a></li>
-      <li><a href="#contact" class="mobile-nav-link mobile-nav-link--cta">Contact</a></li>
+      <li><a href="#hero" class="mobile-nav-link">Start</a></li>
+      <li><a href="#for-you" class="mobile-nav-link">For You</a></li>
+      <li><a href="#about" class="mobile-nav-link">About Beth</a></li>
+      <li><a href="#practice" class="mobile-nav-link">Practice</a></li>
+      <li><a href="#contact" class="mobile-nav-link mobile-nav-link--cta">Start a Conversation</a></li>
     </ul>
   </nav>
 </header>
@@ -41,37 +40,49 @@
     left: 0;
     right: 0;
     z-index: 100;
-    padding: 20px 0;
-    transition: background-color 0.5s ease, backdrop-filter 0.5s ease, box-shadow 0.5s ease;
+    background-color: var(--paper);
+    border-bottom: 1px solid var(--sage);
+    transition: box-shadow 0.3s ease;
   }
 
   .site-header.scrolled {
-    background-color: rgba(11, 11, 11, 0.95);
-    backdrop-filter: blur(20px);
-    box-shadow: 0 2px 30px rgba(92, 16, 32, 0.3);
+    box-shadow: 0 2px 16px rgba(35, 49, 44, 0.06);
   }
 
   .header-inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 16px;
+    padding: 14px 0;
   }
 
   .logo {
+    display: flex;
+    flex-direction: column;
     text-decoration: none;
+    flex-shrink: 1;
+    min-width: 0;
   }
 
-  .logo-text {
+  .logo-name {
     font-family: var(--font-serif);
-    font-size: clamp(0.875rem, 2.5vw, 1.25rem);
+    font-size: 1.125rem;
     font-weight: 600;
-    color: var(--text-primary);
-    letter-spacing: 0.04em;
-    transition: color 0.3s ease;
+    color: var(--ink);
+    line-height: 1.2;
   }
 
-  .logo:hover .logo-text {
-    color: var(--accent-champagne);
+  .logo-descriptor {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+  }
+
+  .logo:hover .logo-name {
+    color: var(--iris-pop);
   }
 
   .main-nav {
@@ -81,99 +92,67 @@
   .nav-list {
     display: flex;
     list-style: none;
-    gap: 32px;
+    gap: 24px;
     align-items: center;
   }
 
   .nav-link {
-    font-family: var(--font-sans);
     font-size: 0.875rem;
-    font-weight: 400;
-    color: var(--text-secondary);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    transition: color 0.3s ease;
-    padding: 4px 0;
-    position: relative;
-  }
-
-  .nav-link::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 0;
-    height: 1px;
-    background-color: var(--accent-gold);
-    transition: width 0.3s ease;
+    font-weight: 500;
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.25s ease;
   }
 
   .nav-link:hover {
-    color: var(--text-primary);
-  }
-
-  .nav-link:hover::after {
-    width: 100%;
+    color: var(--iris-pop);
   }
 
   .nav-link--cta {
-    display: inline-block;
-    color: var(--accent-gold);
-    border: 1px solid var(--accent-gold);
-    padding: 8px 20px;
-    border-radius: 2px;
-    transition: all 0.4s ease;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .nav-link--cta::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(198, 161, 91, 0.2), transparent);
-    transition: left 0.5s ease;
-  }
-
-  .nav-link--cta:hover::before {
-    left: 100%;
-  }
-
-  .nav-link--cta::after {
-    display: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 8px 18px;
+    font-weight: 600;
+    color: var(--white);
+    background-color: var(--coral-pop);
+    border: 1px solid var(--coral-pop);
+    border-radius: 6px;
+    transition: background-color 0.25s ease, box-shadow 0.25s ease;
   }
 
   .nav-link--cta:hover {
-    background-color: var(--accent-gold);
-    color: var(--bg-primary);
-    box-shadow: 0 0 20px rgba(198, 161, 91, 0.3);
+    background-color: #d46252;
+    border-color: #d46252;
+    color: var(--white);
+    box-shadow: 0 6px 18px rgba(232, 111, 92, 0.25);
   }
 
   .menu-toggle {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 5px;
     background: none;
     border: none;
     padding: 8px;
     cursor: pointer;
     z-index: 101;
+    flex-shrink: 0;
   }
 
   .menu-bar {
     display: block;
-    width: 24px;
-    height: 1.5px;
-    background-color: var(--text-primary);
+    width: 22px;
+    height: 2px;
+    background-color: var(--ink);
+    border-radius: 1px;
     transition: all 0.3s ease;
     transform-origin: center;
   }
 
   .menu-toggle.active .menu-bar:nth-child(1) {
-    transform: translateY(7.5px) rotate(45deg);
+    transform: translateY(7px) rotate(45deg);
   }
 
   .menu-toggle.active .menu-bar:nth-child(2) {
@@ -181,7 +160,7 @@
   }
 
   .menu-toggle.active .menu-bar:nth-child(3) {
-    transform: translateY(-7.5px) rotate(-45deg);
+    transform: translateY(-7px) rotate(-45deg);
   }
 
   .mobile-nav {
@@ -190,7 +169,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: var(--bg-primary);
+    background-color: var(--paper);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -210,37 +189,48 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 32px;
+    gap: 24px;
   }
 
   .mobile-nav-link {
     font-family: var(--font-serif);
-    font-size: 1.75rem;
-    font-weight: 500;
-    color: var(--text-primary);
-    transition: color 0.3s ease;
+    font-size: 1.375rem;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
   }
 
   .mobile-nav-link:hover {
-    color: var(--accent-gold);
+    color: var(--iris-pop);
   }
 
   .mobile-nav-link--cta {
-    color: var(--accent-gold);
-    border: 1px solid var(--accent-gold);
-    padding: 12px 28px;
-    font-size: 1.25rem;
     font-family: var(--font-sans);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--white);
+    background-color: var(--coral-pop);
+    border: 1px solid var(--coral-pop);
+    padding: 10px 22px;
+    border-radius: 6px;
   }
 
   .mobile-nav-link--cta:hover {
-    background-color: var(--accent-gold);
-    color: var(--bg-primary);
+    background-color: #d46252;
+    border-color: #d46252;
+    color: var(--white);
   }
 
   @media (min-width: 768px) {
+    .logo {
+      flex-direction: row;
+      align-items: baseline;
+      gap: 8px;
+    }
+
     .main-nav {
       display: block;
     }
@@ -262,7 +252,7 @@
   const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
 
   function handleScroll() {
-    if (window.scrollY > 50) {
+    if (window.scrollY > 20) {
       header?.classList.add('scrolled');
     } else {
       header?.classList.remove('scrolled');

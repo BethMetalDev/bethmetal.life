@@ -5,38 +5,46 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
-		<meta name="description" content="The Jewelz Beth Metal designs custom, handmade jewelry and bespoke accessories tailored to your occasion and your individual style. One-of-a-kind pieces crafted with timeless artistry." />
-		<meta name="keywords" content="custom handmade jewelry, bespoke accessories, custom jewelry designer, handmade jewelry, bespoke jewelry, wedding jewelry, bridal jewelry, custom rings, artisan jewelry" />
-		<meta name="author" content="The Jewelz Beth Metal" />
-		<meta property="og:title" content="The Jewelz Beth Metal — Custom Handmade Jewelry" />
-		<meta property="og:description" content="The Jewelz Beth Metal designs custom, handmade jewelry and bespoke accessories tailored to your occasion and your individual style." />
+		<script is:inline>
+			// Flag JS support before first paint so scroll-reveal initial states
+			// only apply when JS can actually reveal them (no-JS users see content).
+			document.documentElement.classList.add('js');
+		</script>
+		<meta name="description" content="Thoughtful life coaching with Beth Metal — a steady place to sort through change, untangle decisions, and choose the next honest step." />
+		<meta name="keywords" content="life coaching, personal coaching, transition coaching, boundaries, self-trust, career direction" />
+		<meta name="author" content="Beth Metal Life Coaching" />
+		<meta property="og:title" content="Beth Metal Life Coaching" />
+		<meta property="og:description" content="Warm, honest coaching for people navigating transition, decisions, boundaries, and seasons of change." />
 		<meta property="og:type" content="website" />
-		<meta property="og:site_name" content="The Jewelz Beth Metal" />
+		<meta property="og:site_name" content="Beth Metal Life Coaching" />
 		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="twitter:title" content="The Jewelz Beth Metal — Custom Handmade Jewelry" />
-		<meta name="twitter:description" content="The Jewelz Beth Metal designs custom, handmade jewelry and bespoke accessories tailored to your occasion and your individual style." />
-		<title>The Jewelz Beth Metal — Custom Handmade Jewelry & Bespoke Accessories</title>
+		<meta name="twitter:title" content="Beth Metal Life Coaching" />
+		<meta name="twitter:description" content="Warm, honest coaching for people navigating transition, decisions, boundaries, and seasons of change." />
+		<title>Beth Metal Life Coaching | A steady place for honest change</title>
 		<style is:global>
-			@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap');
+			@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito+Sans:wght@400;500;600;700&display=swap');
 
 			:root {
-				--bg-black: #0B0B0B;
-				--bg-burgundy: #5C1020;
-				--bg-wine: #7A1E33;
-				--bg-primary: #0B0B0B;
-				--bg-secondary: #5C1020;
-				--bg-card: #0B0B0B;
-				--bg-hover: #7A1E33;
-				--accent-gold: #C6A15B;
-				--accent-gold-light: #D8B56A;
-				--accent-champagne: #F4E7CE;
-				--text-primary: #F4E7CE;
-				--text-secondary: #A8937A;
-				--text-muted: #6B5B4E;
-				--border: rgba(198, 161, 91, 0.15);
-				--border-hover: rgba(198, 161, 91, 0.4);
-				--font-serif: 'Playfair Display', Georgia, serif;
-				--font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+				--ink: #23312C;
+				--text: #5D685F;
+				--muted: #839087;
+				--paper: #FFFCF6;
+				--cream: #F8F1E6;
+				--sage: #DFE9DD;
+				--sage-deep: #607C68;
+				--clay: #B97968;
+				--clay-soft: #E8C8BE;
+				--moss: #A7B89E;
+				--blue-soft: #D7E8E7;
+				--coral-pop: #E86F5C;
+				--iris-pop: #7A6FF0;
+				--white: #FFFFFF;
+				--border: rgba(35, 49, 44, 0.14);
+				--shadow-soft: 0 16px 36px rgba(35, 49, 44, 0.10);
+				--radius-card: 12px;
+				--radius-panel: 16px;
+				--font-serif: 'Fraunces', Georgia, serif;
+				--font-sans: 'Nunito Sans', system-ui, -apple-system, sans-serif;
 				--site-max: 1920px;
 			}
 
@@ -48,14 +56,15 @@
 
 			html {
 				scroll-behavior: smooth;
-				scroll-padding-top: 80px;
+				scroll-padding-top: 88px;
 			}
 
 			body {
 				font-family: var(--font-sans);
-				background-color: var(--bg-primary);
-				color: var(--text-primary);
-				line-height: 1.6;
+				background-color: var(--paper);
+				color: var(--text);
+				line-height: 1.7;
+				font-weight: 400;
 				-webkit-font-smoothing: antialiased;
 				-moz-osx-font-smoothing: grayscale;
 				overflow-x: hidden;
@@ -63,19 +72,20 @@
 
 			h1, h2, h3, h4, h5, h6 {
 				font-family: var(--font-serif);
-				font-weight: 500;
-				line-height: 1.2;
-				letter-spacing: -0.02em;
+				font-weight: 600;
+				line-height: 1.25;
+				color: var(--ink);
+				letter-spacing: -0.01em;
 			}
 
 			a {
-				color: var(--accent-champagne);
+				color: var(--sage-deep);
 				text-decoration: none;
-				transition: color 0.3s ease;
+				transition: color 0.25s ease;
 			}
 
 			a:hover {
-				color: var(--accent-gold-light);
+				color: var(--iris-pop);
 			}
 
 			img {
@@ -90,9 +100,8 @@
 				font-family: var(--font-sans);
 			}
 
-			/* Utility classes */
 			.container {
-				max-width: 1200px;
+				max-width: 1080px;
 				margin: 0 auto;
 				padding: 0 24px;
 			}
@@ -103,17 +112,116 @@
 				}
 			}
 
-			@media (min-width: 1024px) {
-				.container {
-					padding: 0 48px;
+			.btn-primary {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				min-height: 48px;
+				padding: 12px 26px;
+				font-family: var(--font-sans);
+				font-size: 0.9375rem;
+				font-weight: 600;
+				color: var(--white);
+				background-color: var(--coral-pop);
+				border: 1px solid var(--coral-pop);
+				border-radius: 6px;
+				transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+				text-decoration: none;
+			}
+
+			.btn-primary:hover {
+				background-color: #d46252;
+				border-color: #d46252;
+				color: var(--white);
+				box-shadow: 0 8px 24px rgba(232, 111, 92, 0.28);
+			}
+
+			.btn-secondary {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				min-height: 48px;
+				padding: 12px 26px;
+				font-family: var(--font-sans);
+				font-size: 0.9375rem;
+				font-weight: 600;
+				color: var(--ink);
+				background-color: transparent;
+				border: 1px solid var(--border);
+				border-radius: 6px;
+				transition: background-color 0.25s ease, border-color 0.25s ease;
+				text-decoration: none;
+			}
+
+			.btn-secondary:hover {
+				background-color: rgba(122, 111, 240, 0.06);
+				border-color: var(--iris-pop);
+				color: var(--ink);
+			}
+
+			.section-eyebrow {
+				font-family: var(--font-sans);
+				font-size: 0.8125rem;
+				font-weight: 600;
+				letter-spacing: 0.06em;
+				text-transform: uppercase;
+				color: var(--iris-pop);
+				margin-bottom: 14px;
+			}
+
+			.section-title {
+				font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+				font-weight: 600;
+				color: var(--ink);
+				line-height: 1.2;
+			}
+
+			.section-intro {
+				font-size: 1.0625rem;
+				font-weight: 400;
+				line-height: 1.75;
+				color: var(--text);
+				max-width: 580px;
+			}
+
+			.illustration-panel {
+				background-color: var(--sage);
+				border-radius: var(--radius-panel);
+				padding: 28px 24px;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+			}
+
+			.illustration-panel img {
+				width: 100%;
+				max-width: 360px;
+				object-fit: contain;
+			}
+
+			.section-band {
+				padding: 96px 0;
+			}
+
+			@media (min-width: 768px) {
+				.section-band {
+					padding: 120px 0;
 				}
 			}
 
-			/* Scroll animations */
-			.animate-on-scroll {
+			@media (max-width: 767px) {
+				.btn-primary,
+				.btn-secondary {
+					min-height: 44px;
+				}
+			}
+
+			/* Initial hidden states apply only when JS is present to reveal them.
+			   Without .js (no JavaScript, crawlers), content renders normally. */
+			.js .animate-on-scroll {
 				opacity: 0;
-				transform: translateY(40px);
-				transition: opacity 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+				transform: translateY(28px);
+				transition: opacity 0.8s ease, transform 0.8s ease;
 			}
 
 			.animate-on-scroll.visible {
@@ -121,42 +229,28 @@
 				transform: translateY(0);
 			}
 
-			/* Staggered children */
-			.stagger-children > * {
+			.js .stagger-children > * {
 				opacity: 0;
-				transform: translateY(30px);
-				transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+				transform: translateY(20px);
+				transition: opacity 0.65s ease, transform 0.65s ease;
 			}
 
 			.stagger-children.visible > *:nth-child(1) { transition-delay: 0s; }
-			.stagger-children.visible > *:nth-child(2) { transition-delay: 0.12s; }
-			.stagger-children.visible > *:nth-child(3) { transition-delay: 0.24s; }
-			.stagger-children.visible > *:nth-child(4) { transition-delay: 0.36s; }
-			.stagger-children.visible > *:nth-child(5) { transition-delay: 0.48s; }
-			.stagger-children.visible > *:nth-child(6) { transition-delay: 0.60s; }
+			.stagger-children.visible > *:nth-child(2) { transition-delay: 0.1s; }
+			.stagger-children.visible > *:nth-child(3) { transition-delay: 0.2s; }
+			.stagger-children.visible > *:nth-child(4) { transition-delay: 0.3s; }
+			.stagger-children.visible > *:nth-child(5) { transition-delay: 0.4s; }
+			.stagger-children.visible > *:nth-child(6) { transition-delay: 0.5s; }
 
 			.stagger-children.visible > * {
 				opacity: 1;
 				transform: translateY(0);
 			}
 
-			/* Fade scale animation */
-			.animate-fade-scale {
+			.js .animate-slide-left {
 				opacity: 0;
-				transform: scale(0.95);
+				transform: translateX(-24px);
 				transition: opacity 0.8s ease, transform 0.8s ease;
-			}
-
-			.animate-fade-scale.visible {
-				opacity: 1;
-				transform: scale(1);
-			}
-
-			/* Slide from left */
-			.animate-slide-left {
-				opacity: 0;
-				transform: translateX(-60px);
-				transition: opacity 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 			}
 
 			.animate-slide-left.visible {
@@ -164,11 +258,10 @@
 				transform: translateX(0);
 			}
 
-			/* Slide from right */
-			.animate-slide-right {
+			.js .animate-slide-right {
 				opacity: 0;
-				transform: translateX(60px);
-				transition: opacity 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+				transform: translateX(24px);
+				transition: opacity 0.8s ease, transform 0.8s ease;
 			}
 
 			.animate-slide-right.visible {
@@ -176,17 +269,27 @@
 				transform: translateX(0);
 			}
 
-			/* Selection color */
+			/* Users who prefer reduced motion: show everything, no transitions. */
+			@media (prefers-reduced-motion: reduce) {
+				.js .animate-on-scroll,
+				.js .animate-slide-left,
+				.js .animate-slide-right,
+				.js .stagger-children > * {
+					opacity: 1 !important;
+					transform: none !important;
+					transition: none !important;
+				}
+			}
+
 			::selection {
-				background-color: rgba(198, 161, 91, 0.3);
-				color: var(--text-primary);
+				background-color: rgba(122, 111, 240, 0.22);
+				color: var(--ink);
 			}
 		</style>
 	</head>
 	<body>
 		<slot />
 		<script is:inline>
-			// IntersectionObserver for scroll animations
 			function initScrollAnimations() {
 				const observer = new IntersectionObserver(
 					(entries) => {
@@ -197,9 +300,9 @@
 							}
 						});
 					},
-					{ threshold: 0.08, rootMargin: '0px 0px -60px 0px' }
+					{ threshold: 0.08, rootMargin: '0px 0px -48px 0px' }
 				);
-				document.querySelectorAll('.animate-on-scroll, .animate-fade-scale, .animate-slide-left, .animate-slide-right, .stagger-children').forEach((el) => observer.observe(el));
+				document.querySelectorAll('.animate-on-scroll, .animate-slide-left, .animate-slide-right, .stagger-children').forEach((el) => observer.observe(el));
 			}
 			initScrollAnimations();
 		</script>

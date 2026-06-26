@@ -9,14 +9,14 @@ import Footer from '../components/Footer.astro';
   <main class="thank-you">
     <div class="container">
       <div class="thank-you-content">
-        <h1 class="thank-you-title">Your Desire Has Been Heard</h1>
+        <h1 class="thank-you-title">Your note has been sent</h1>
         <p class="thank-you-body">
-          Your consultation request has been received. I will review your message and respond within 48 hours.
+          Thank you for reaching out. Beth will read your message and reply within two business days.
         </p>
         <p class="thank-you-body">
-          In the meantime, imagine what we might create together — something that will rest against your skin and make you feel undeniably yourself.
+          For now, let this be enough: you named that something matters.
         </p>
-        <a href="/" class="thank-you-link">Return Home</a>
+        <a href="/" class="btn-primary thank-you-link">Return Home</a>
       </div>
     </div>
   </main>
@@ -30,49 +30,29 @@ import Footer from '../components/Footer.astro';
     align-items: center;
     justify-content: center;
     padding: 120px 24px;
-    background-color: var(--bg-primary);
+    background-color: var(--cream);
   }
 
   .thank-you-content {
     text-align: center;
-    max-width: 560px;
+    max-width: 520px;
   }
 
   .thank-you-title {
-    font-family: var(--font-serif);
-    font-size: clamp(2.5rem, 5vw, 4rem);
-    font-weight: 500;
-    color: var(--text-primary);
-    margin-bottom: 32px;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 24px;
   }
 
   .thank-you-body {
-    font-family: var(--font-sans);
     font-size: 1.0625rem;
-    font-weight: 300;
-    line-height: 1.8;
-    color: var(--text-secondary);
-    margin-bottom: 20px;
+    line-height: 1.75;
+    color: var(--text);
+    margin-bottom: 14px;
   }
 
   .thank-you-link {
-    display: inline-block;
-    margin-top: 24px;
-    font-family: var(--font-sans);
-    font-size: 0.875rem;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--bg-primary);
-    background-color: var(--accent-gold);
-    padding: 16px 36px;
-    border-radius: 2px;
-    border: 1px solid var(--accent-gold);
-    transition: all 0.4s ease;
-  }
-
-  .thank-you-link:hover {
-    background-color: transparent;
-    color: var(--accent-gold);
+    margin-top: 28px;
   }
 </style>

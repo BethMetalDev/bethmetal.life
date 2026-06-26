@@ -1,257 +1,130 @@
 ---
-import { Image } from 'astro:assets';
-import blueRing from '../assets/images/blue-ring.png';
-import choker from '../assets/images/choker.png';
-import teardropNecklace from '../assets/images/teardrop-necklace-1.png';
-import snowdropEarrings from '../assets/images/snowdrop-earrings.png';
-import layeredNecklace from '../assets/images/layered-necklace.png';
-import bangles from '../assets/images/bangles.png';
-import danglingEarrings from '../assets/images/dangling-earrings-1.png';
-import smallEarring from '../assets/images/small-earring.png';
+const areas = [
+  {
+    title: 'Work and direction',
+    copy: 'What you want your work to ask of you, and what you no longer want to trade away.',
+  },
+  {
+    title: 'Transitions',
+    copy: 'The space between what was working and what has not taken shape yet.',
+  },
+  {
+    title: 'Boundaries',
+    copy: 'The places where resentment, overgiving, or silence are trying to tell you something.',
+  },
+  {
+    title: 'Identity',
+    copy: 'Who you are becoming when old roles, labels, or expectations loosen.',
+  },
+  {
+    title: 'Relationships',
+    copy: 'How to stay connected without abandoning yourself.',
+  },
+  {
+    title: 'Daily steadiness',
+    copy: 'Small rhythms that make change less theoretical and more livable.',
+  },
+];
 ---
 
-<section id="gallery" class="gallery">
-  <div class="gallery-bg-text">Gallery</div>
-  <div class="container">
-    <div class="gallery-header animate-on-scroll">
-      <p class="gallery-eyebrow">Portfolio</p>
-      <h2 class="gallery-title">Pieces That Command<br />Attention</h2>
-      <p class="gallery-subtitle">
-        Imagine your own design among these. Each piece below was crafted for a singular client and a singular moment — and exists nowhere else.
-      </p>
+<section id="explore" class="explore">
+  <div class="explore-header-band section-band">
+    <div class="container">
+      <div class="explore-header animate-on-scroll">
+        <p class="section-eyebrow">Areas We Can Explore</p>
+        <h2 class="section-title">Bring the real questions. We will make room for them.</h2>
+        <p class="section-intro explore-intro">
+          You do not have to turn your life into a tidy goal before you reach out. Coaching can hold practical decisions, emotional patterns, and the tender work of becoming more honest with yourself.
+        </p>
+      </div>
     </div>
-    <div class="gallery-cascade">
-      <div class="gallery-column gallery-column--left">
-        <div class="gallery-item animate-fade-scale">
-          <Image src={blueRing} alt="Marquise diamond ring with pavé wave band on hand against blue silk" loading="lazy" widths={[400, 800]} sizes="(min-width: 768px) 33vw, 100vw" />
-          <div class="gallery-item-caption">
-            <span class="caption-line"></span>
-            <span class="caption-text">Statement Ring</span>
-          </div>
-        </div>
-        <div class="gallery-item animate-fade-scale">
-          <Image src={choker} alt="Gold choker chain with marquise diamond at the base of the neck" loading="lazy" widths={[400, 800]} sizes="(min-width: 768px) 33vw, 100vw" />
-          <div class="gallery-item-caption">
-            <span class="caption-line"></span>
-            <span class="caption-text">Choker Necklace</span>
-          </div>
-        </div>
-        <div class="gallery-item animate-fade-scale">
-          <Image src={teardropNecklace} alt="Gold teardrop pendant on a fine chain resting at the collarbone" loading="lazy" widths={[400, 800]} sizes="(min-width: 768px) 33vw, 100vw" />
-          <div class="gallery-item-caption">
-            <span class="caption-line"></span>
-            <span class="caption-text">Teardrop Pendant</span>
-          </div>
-        </div>
-      </div>
-      <div class="gallery-column gallery-column--center">
-        <div class="gallery-item gallery-item--large animate-fade-scale">
-          <Image src={snowdropEarrings} alt="Chandelier diamond drop earrings on ear in soft profile" loading="lazy" widths={[500, 1000]} sizes="(min-width: 768px) 45vw, 100vw" />
-          <div class="gallery-item-caption">
-            <span class="caption-line"></span>
-            <span class="caption-text">Chandelier Earrings</span>
-          </div>
-        </div>
-        <div class="gallery-item animate-fade-scale">
-          <Image src={layeredNecklace} alt="Layered multi-strand gold and diamond necklace against blue silk" loading="lazy" widths={[500, 1000]} sizes="(min-width: 768px) 45vw, 100vw" />
-          <div class="gallery-item-caption">
-            <span class="caption-line"></span>
-            <span class="caption-text">Layered Necklace</span>
-          </div>
-        </div>
-      </div>
-      <div class="gallery-column gallery-column--right">
-        <div class="gallery-item animate-fade-scale">
-          <Image src={bangles} alt="Stack of rose gold and diamond bangles on wrist against blue silk" loading="lazy" widths={[400, 800]} sizes="(min-width: 768px) 33vw, 100vw" />
-          <div class="gallery-item-caption">
-            <span class="caption-line"></span>
-            <span class="caption-text">Gold Bangles</span>
-          </div>
-        </div>
-        <div class="gallery-item animate-fade-scale">
-          <Image src={danglingEarrings} alt="Gold drop earring with aquamarine teardrop stone" loading="lazy" widths={[400, 800]} sizes="(min-width: 768px) 33vw, 100vw" />
-          <div class="gallery-item-caption">
-            <span class="caption-line"></span>
-            <span class="caption-text">Drop Earrings</span>
-          </div>
-        </div>
-        <div class="gallery-item animate-fade-scale">
-          <Image src={smallEarring} alt="Rose gold hoop with teardrop charm on ear against blue backdrop" loading="lazy" widths={[400, 800]} sizes="(min-width: 768px) 33vw, 100vw" />
-          <div class="gallery-item-caption">
-            <span class="caption-line"></span>
-            <span class="caption-text">Hoop Earring</span>
-          </div>
-        </div>
+  </div>
+  <div class="explore-body">
+    <div class="container">
+      <div class="explore-grid stagger-children">
+        {areas.map((area) => (
+          <article class="explore-item">
+            <h3 class="explore-item-title">
+              <span class="explore-dot" aria-hidden="true"></span>
+              {area.title}
+            </h3>
+            <p class="explore-item-copy">{area.copy}</p>
+          </article>
+        ))}
       </div>
     </div>
   </div>
 </section>
 
 <style>
-  .gallery {
-    position: relative;
-    padding: 120px 0;
-    background-color: var(--bg-secondary);
-    overflow: hidden;
+  .explore-header-band {
+    background-color: var(--cream);
+    padding-bottom: 48px;
   }
 
-  .gallery-bg-text {
-    position: absolute;
-    top: 60px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-family: var(--font-serif);
-    font-size: clamp(8rem, 20vw, 18rem);
-    font-weight: 600;
-    color: var(--accent-gold);
-    opacity: 0.03;
-    pointer-events: none;
-    white-space: nowrap;
-    line-height: 1;
+  .explore-header {
+    max-width: 640px;
   }
 
-  .gallery-header {
-    text-align: center;
-    margin-bottom: 80px;
-    position: relative;
-    z-index: 1;
+  .explore-intro {
+    margin-top: 18px;
   }
 
-  .gallery-eyebrow {
-    font-family: var(--font-sans);
-    font-size: 0.8125rem;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.2em;
-    color: var(--accent-gold);
-    margin-bottom: 20px;
+  .explore-body {
+    background-color: var(--paper);
+    padding: 0 0 96px;
   }
 
-  .gallery-title {
-    font-family: var(--font-serif);
-    font-size: clamp(2.2rem, 4vw, 3.5rem);
-    font-weight: 500;
-    color: var(--text-primary);
-    margin-bottom: 20px;
-    line-height: 1.2;
-  }
-
-  .gallery-subtitle {
-    font-family: var(--font-sans);
-    font-size: 1rem;
-    font-weight: 300;
-    line-height: 1.7;
-    color: var(--text-secondary);
-    max-width: 560px;
-    margin: 0 auto;
-  }
-
-  .gallery-cascade {
-    display: flex;
-    flex-direction: column;
+  .explore-grid {
+    display: grid;
     gap: 0;
-    position: relative;
-    z-index: 1;
+    grid-template-columns: 1fr;
   }
 
-  .gallery-column {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    min-width: 0;
+  .explore-item {
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border);
   }
 
-  .gallery-item {
-    position: relative;
-    overflow: hidden;
-    aspect-ratio: 4 / 5;
-    flex-shrink: 0;
-  }
-
-  .gallery-item img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    max-width: none;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.4s ease;
-    opacity: 0.9;
-  }
-
-  .gallery-item:hover img {
-    transform: scale(1.04);
-    opacity: 1;
-  }
-
-  .gallery-item-caption {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    padding: 24px 20px;
+  .explore-item-title {
     display: flex;
     align-items: center;
-    gap: 12px;
-    background: linear-gradient(to top, rgba(11, 11, 11, 0.8), transparent);
-    transform: translateY(100%);
-    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    z-index: 2;
+    gap: 10px;
+    font-family: var(--font-serif);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 8px;
   }
 
-  .gallery-item:hover .gallery-item-caption {
-    transform: translateY(0);
+  .explore-dot {
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--coral-pop);
   }
 
-  .caption-line {
-    width: 24px;
-    height: 1px;
-    background: var(--accent-gold);
-    opacity: 0.7;
-  }
-
-  .caption-text {
-    font-family: var(--font-sans);
-    font-size: 0.75rem;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--accent-champagne);
+  .explore-item-copy {
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--text);
+    padding-left: 18px;
+    max-width: 44ch;
   }
 
   @media (min-width: 768px) {
-    .gallery {
-      padding: 160px 0;
+    .explore-body {
+      padding-bottom: 120px;
     }
 
-    .gallery-cascade {
-      display: grid;
-      grid-template-columns: 1fr 1.35fr 1fr;
-      gap: 0;
-      align-items: start;
+    .explore-grid {
+      grid-template-columns: 1fr 1fr;
+      column-gap: 56px;
     }
 
-    .gallery-column {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-
-    .gallery-column--left,
-    .gallery-column--right {
-      margin-top: 56px;
-    }
-
-    .gallery-item--large {
-      aspect-ratio: 3 / 5;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .gallery-column--left,
-    .gallery-column--right {
-      margin-top: 64px;
+    .explore-item {
+      padding: 32px 0;
     }
   }
 </style>

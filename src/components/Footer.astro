@@ -2,18 +2,18 @@
 ---
 
 <footer class="site-footer" id="footer">
-  <div class="footer-accent-line"></div>
   <div class="container">
     <div class="footer-content">
       <div class="footer-brand">
-        <p class="footer-name">The Jewelz Beth Metal</p>
-        <p class="footer-tagline">Accessories to Complete Your Occasion</p>
+        <p class="footer-name">Beth Metal</p>
+        <p class="footer-descriptor">Life Coaching</p>
+        <p class="footer-tagline">A steady place for honest change.</p>
       </div>
       <div class="footer-contact">
-        <a href="mailto:thejewelzbethmetal@proton.me" class="footer-email">thejewelzbethmetal@proton.me</a>
+        <a href="mailto:hello@bethmetal.life" class="footer-email">hello@bethmetal.life</a>
       </div>
       <div class="footer-legal">
-        <p class="footer-copyright">&copy; The Jewelz Beth Metal. All rights reserved.</p>
+        <p class="footer-copyright">&copy; Beth Metal Life Coaching. All rights reserved.</p>
       </div>
     </div>
   </div>
@@ -21,21 +21,9 @@
 
 <style>
   .site-footer {
-    position: relative;
-    padding: 80px 0 48px;
-    background-color: var(--bg-primary);
-    overflow: hidden;
-  }
-
-  .footer-accent-line {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 200px;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
-    opacity: 0.4;
+    padding: 56px 0 36px;
+    background-color: var(--paper);
+    border-top: 1px solid var(--sage);
   }
 
   .footer-content {
@@ -43,68 +31,43 @@
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 24px;
+    gap: 18px;
   }
 
   .footer-name {
     font-family: var(--font-serif);
-    font-size: 1.75rem;
+    font-size: 1.125rem;
     font-weight: 600;
-    color: var(--text-primary);
-    letter-spacing: 0.05em;
+    color: var(--ink);
+  }
+
+  .footer-descriptor {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--muted);
+    margin-top: 2px;
   }
 
   .footer-tagline {
-    font-family: var(--font-sans);
-    font-size: 0.875rem;
-    font-weight: 300;
-    color: var(--text-muted);
+    font-size: 0.9375rem;
+    color: var(--text);
+    margin-top: 8px;
     font-style: italic;
-    margin-top: 6px;
   }
 
   .footer-email {
-    font-family: var(--font-sans);
     font-size: 0.875rem;
-    font-weight: 400;
-    color: var(--text-secondary);
-    transition: color 0.3s ease;
-    position: relative;
-  }
-
-  .footer-email::after {
-    content: '';
-    position: absolute;
-    bottom: -2px;
-    left: 0;
-    width: 0;
-    height: 1px;
-    background: var(--accent-gold);
-    transition: width 0.3s ease;
+    font-weight: 500;
+    color: var(--text);
+    text-decoration: none;
   }
 
   .footer-email:hover {
-    color: var(--accent-gold);
-  }
-
-  .footer-email:hover::after {
-    width: 100%;
+    color: var(--iris-pop);
   }
 
   .footer-copyright {
-    font-family: var(--font-sans);
     font-size: 0.75rem;
-    font-weight: 400;
-    color: var(--text-muted);
-  }
-
-  @media (min-width: 768px) {
-    .site-footer {
-      padding: 100px 0 56px;
-    }
-
-    .footer-content {
-      gap: 28px;
-    }
+    color: var(--muted);
   }
 </style>
