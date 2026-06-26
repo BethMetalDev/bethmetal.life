@@ -3,128 +3,162 @@ const areas = [
   {
     title: 'Work and direction',
     copy: 'What you want your work to ask of you, and what you no longer want to trade away.',
+    tone: 'paper',
   },
   {
     title: 'Transitions',
     copy: 'The space between what was working and what has not taken shape yet.',
+    tone: 'blue',
   },
   {
     title: 'Boundaries',
     copy: 'The places where resentment, overgiving, or silence are trying to tell you something.',
+    tone: 'sage',
   },
   {
     title: 'Identity',
     copy: 'Who you are becoming when old roles, labels, or expectations loosen.',
+    tone: 'blue',
   },
   {
     title: 'Relationships',
     copy: 'How to stay connected without abandoning yourself.',
+    tone: 'paper',
   },
   {
     title: 'Daily steadiness',
     copy: 'Small rhythms that make change less theoretical and more livable.',
+    tone: 'sage',
   },
 ];
 ---
 
-<section id="explore" class="explore">
-  <div class="explore-header-band section-band">
-    <div class="container">
-      <div class="explore-header animate-on-scroll">
-        <p class="section-eyebrow">Areas We Can Explore</p>
-        <h2 class="section-title">Bring the real questions. We will make room for them.</h2>
-        <p class="section-intro explore-intro">
-          You do not have to turn your life into a tidy goal before you reach out. Coaching can hold practical decisions, emotional patterns, and the tender work of becoming more honest with yourself.
-        </p>
-      </div>
+<section id="explore" class="explore section-band">
+  <div class="container">
+    <div class="explore-header animate-on-scroll">
+      <p class="section-eyebrow">Areas We Can Explore</p>
+      <h2 class="section-title">Bring the real questions. We will make room for them.</h2>
+      <p class="section-intro explore-intro">
+        You do not have to turn your life into a tidy goal before you reach out. Coaching can hold practical decisions, emotional patterns, and the tender work of becoming more honest with yourself.
+      </p>
     </div>
-  </div>
-  <div class="explore-body">
-    <div class="container">
-      <div class="explore-grid stagger-children">
-        {areas.map((area) => (
-          <article class="explore-item">
-            <h3 class="explore-item-title">
-              <span class="explore-dot" aria-hidden="true"></span>
-              {area.title}
-            </h3>
-            <p class="explore-item-copy">{area.copy}</p>
-          </article>
-        ))}
-      </div>
+    <div class="explore-bento stagger-children">
+      {areas.map((area, i) => (
+        <article class={`explore-card explore-card--${area.tone}`}>
+          <span class="explore-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="explore-card-title">{area.title}</h3>
+          <p class="explore-card-copy">{area.copy}</p>
+        </article>
+      ))}
     </div>
   </div>
 </section>
 
 <style>
-  .explore-header-band {
+  .explore {
     background-color: var(--cream);
-    padding-bottom: 48px;
   }
 
   .explore-header {
     max-width: 640px;
+    margin-bottom: 48px;
   }
 
   .explore-intro {
     margin-top: 18px;
   }
 
-  .explore-body {
-    background-color: var(--paper);
-    padding: 0 0 96px;
-  }
-
-  .explore-grid {
+  .explore-bento {
     display: grid;
-    gap: 0;
+    gap: 12px;
     grid-template-columns: 1fr;
   }
 
-  .explore-item {
-    padding: 28px 0;
-    border-bottom: 1px solid var(--border);
+  .explore-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 24px 22px;
+    border-radius: var(--radius-panel);
+    box-shadow: var(--shadow-1);
+    transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
   }
 
-  .explore-item-title {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+  .explore-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-2);
+  }
+
+  .explore-card--paper {
+    background-color: var(--paper);
+  }
+
+  .explore-card--blue {
+    background-color: var(--blue-soft);
+  }
+
+  .explore-card--sage {
+    background-color: var(--sage);
+  }
+
+  .explore-num {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--iris-pop);
+    margin-bottom: 12px;
+    letter-spacing: 0.04em;
+  }
+
+  .explore-card-title {
     font-family: var(--font-serif);
     font-size: 1.0625rem;
     font-weight: 600;
     color: var(--ink);
     margin-bottom: 8px;
+    transition: color 0.3s var(--ease);
   }
 
-  .explore-dot {
-    flex-shrink: 0;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background-color: var(--coral-pop);
+  .explore-card:hover .explore-card-title {
+    color: var(--iris-pop);
   }
 
-  .explore-item-copy {
+  .explore-card-copy {
     font-size: 0.9375rem;
-    line-height: 1.7;
+    line-height: 1.65;
     color: var(--text);
-    padding-left: 18px;
-    max-width: 44ch;
   }
 
-  @media (min-width: 768px) {
-    .explore-body {
-      padding-bottom: 120px;
+  @media (min-width: 640px) {
+    .explore-bento {
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: auto auto auto auto;
     }
 
-    .explore-grid {
-      grid-template-columns: 1fr 1fr;
-      column-gap: 56px;
+    .explore-card:nth-child(1) { grid-column: 1 / -1; grid-row: 1; }
+    .explore-card:nth-child(2) { grid-column: 1; grid-row: 2; }
+    .explore-card:nth-child(3) { grid-column: 2; grid-row: 2; }
+    .explore-card:nth-child(4) { grid-column: 1 / -1; grid-row: 3; }
+    .explore-card:nth-child(5) { grid-column: 1; grid-row: 4; }
+    .explore-card:nth-child(6) { grid-column: 2; grid-row: 4; }
+  }
+
+  @media (min-width: 980px) {
+    .explore-bento {
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, auto);
     }
 
-    .explore-item {
-      padding: 32px 0;
+    .explore-card {
+      padding: 28px 26px;
     }
+
+    .explore-card:nth-child(1) { grid-column: 1 / 3; grid-row: 1; }
+    .explore-card:nth-child(2) { grid-column: 3; grid-row: 1; }
+    .explore-card:nth-child(3) { grid-column: 1; grid-row: 2; }
+    .explore-card:nth-child(4) { grid-column: 2 / 4; grid-row: 2; }
+    .explore-card:nth-child(5) { grid-column: 1 / 3; grid-row: 3; }
+    .explore-card:nth-child(6) { grid-column: 3; grid-row: 3; }
   }
 </style>

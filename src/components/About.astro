@@ -64,9 +64,14 @@ const values = [
   .about-letter {
     padding: 40px 32px;
     background-color: var(--paper);
-    border: 1px solid var(--border);
     border-radius: var(--radius-panel);
-    box-shadow: var(--shadow-soft);
+    box-shadow: var(--shadow-1);
+    transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+  }
+
+  .about-letter:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-2);
   }
 
   .about-title {
@@ -112,7 +117,7 @@ const values = [
     width: 32px;
     height: 32px;
     border-radius: 50%;
-    background-color: rgba(122, 111, 240, 0.14);
+    background-color: var(--iris-tint-strong);
     color: var(--iris-pop);
   }
 
