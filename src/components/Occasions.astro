@@ -111,12 +111,14 @@ const situations = [
     transition: opacity 0.3s var(--ease);
   }
 
-  .situation-row:hover {
-    padding-left: 8px;
-  }
+  @media (hover: hover) {
+    .situation-row:hover {
+      padding-left: 8px;
+    }
 
-  .situation-row:hover .situation-index {
-    opacity: 1;
+    .situation-row:hover .situation-index {
+      opacity: 1;
+    }
   }
 
   .situation-title {

@@ -2,7 +2,7 @@
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
 		<script is:inline>
@@ -143,12 +143,14 @@
 			.container {
 				max-width: 1080px;
 				margin: 0 auto;
-				padding: 0 24px;
+				padding-left: max(24px, env(safe-area-inset-left));
+				padding-right: max(24px, env(safe-area-inset-right));
 			}
 
 			@media (min-width: 768px) {
 				.container {
-					padding: 0 40px;
+					padding-left: max(40px, env(safe-area-inset-left));
+					padding-right: max(40px, env(safe-area-inset-right));
 				}
 			}
 
@@ -317,6 +319,19 @@
 			.animate-slide-right.visible {
 				opacity: 1;
 				transform: translateX(0);
+			}
+
+			/* Horizontal slides clip against viewport edges on small screens. */
+			@media (max-width: 767px) {
+				.js .animate-slide-left,
+				.js .animate-slide-right {
+					transform: translateY(20px);
+				}
+
+				.animate-slide-left.visible,
+				.animate-slide-right.visible {
+					transform: translateY(0);
+				}
 			}
 
 			/* Users who prefer reduced motion: show everything, no transitions. */
